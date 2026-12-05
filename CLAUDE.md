@@ -16,9 +16,9 @@ Web 制作の営業用ポートフォリオサイト。素の HTML / CSS / JavaS
 | `works/` | 制作実績のスクリーンショット（`work-<案件名>.jpg`） |
 | `works/dental/` | 実績として公開している架空の歯科医院サイト（`index.html` / `style.css`）。本体とは独立したCSSで、医療系の制作物として実物を閲覧できるようにしている |
 | `service/` | サービス欄のイメージ画像（`svc-<サービス名>.jpg`）。実績欄と絵が被らないページを選ぶ |
-| `photo.jpg` | プロフィール写真（`photo/` は元データの保管用） |
+| `photo.jpg` | プロフィール写真（`photo/` は元データの保管用・`.gitignore` で非公開） |
 | `linkinbio.html` / `linkinbio.css` | Instagram プロフィール用のリンク集ページ |
-| `*.svg` / `instagram-profile-export.html` | Instagram 投稿画像の素材と書き出し用ページ。サイト本体からは参照されない |
+| `local-assets/` | Instagram 用素材・書き出し用ページ・作業用パッチなどのローカル保管用（`.gitignore` で非公開、サイト本体からは参照されない） |
 
 ## 決めごと
 
