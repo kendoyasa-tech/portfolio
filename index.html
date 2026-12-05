@@ -48,23 +48,29 @@
     </div>
   </section>
 
-  <!-- メッセージ -->
-  <section id="message" class="section gray">
-    <div class="container">
-      <div class="message-card">
-        <p class="message-label">MESSAGE</p>
-        <h2 class="message-title">逆境は、人生を変えるチャンスだった</h2>
-        <div class="message-body">
-          <p>私は理学療法学科で、卒業試験に落ちて留年しました。それを3年繰り返しても、卒業できませんでした。</p>
-          <p>「もう終わりだ」と思いました。そこから人生を変えると決めて進路を変え、編入して大学を卒業。そして27歳で、臨床工学技士の免許を現役で取りました。</p>
-          <p>当時は、まわりの先生から「免許なんて取れるはずがない」と言われました。でも、取れました。今は透析の現場で働いています。</p>
-          <p>まだ人生の途中ですが、今も素晴らしい人たちとの出会いで、人生が変わりつつあります。</p>
-          <p>だからこそ、かつての私のように、卒業試験や国家試験の壁で苦しんでいる人の力になりたいと思っています。</p>
-        </div>
-        <p class="message-closing">今つらい思いをしている医療系の学生のみなさんへ。留年は、あなたの価値を決めません。誰かに否定されても、遠回りしても、道は選び直せます。夢をあきらめないでください。</p>
-      </div>
-    </div>
-  </section>
+  <!-- 自主制作:姫辯学園への入口 -->
+  <a href="works/kiben/index.html" class="kiben-banner">
+    <span class="kiben-banner-emblem" aria-hidden="true"><svg width="72" height="72" viewBox="0 0 120 120" >
+      <circle cx="60" cy="60" r="56" fill="#fff" stroke="#5b2a86" stroke-width="5"/>
+      <g fill="#7b4bb0">
+        <ellipse cx="60" cy="34" rx="11" ry="20"/>
+        <ellipse cx="60" cy="34" rx="11" ry="20" transform="rotate(72 60 60)"/>
+        <ellipse cx="60" cy="34" rx="11" ry="20" transform="rotate(144 60 60)"/>
+        <ellipse cx="60" cy="34" rx="11" ry="20" transform="rotate(216 60 60)"/>
+        <ellipse cx="60" cy="34" rx="11" ry="20" transform="rotate(288 60 60)"/>
+      </g>
+      <circle cx="60" cy="60" r="15" fill="#fff"/>
+      <path d="M52 66c4-1 7-5 8-10 1-3 3-5 6-5-2 2-2 5-1 8 1 4-2 8-7 9z" fill="#c8102e"/>
+      <path d="M8 60h14M98 60h14" stroke="#5b2a86" stroke-width="5"/>
+    </svg></span>
+    <span class="kiben-banner-text">
+      <span class="kiben-banner-tag">自主制作</span>
+      <span class="kiben-banner-title">姫辯学園琴丘高校 野球部</span>
+      <span class="kiben-banner-lead">架空の高校を、校歌・校章・野球部までまるごと制作。毎朝6時に夏の大会が自動で進みます。</span>
+      <span class="kiben-banner-today" id="kibenToday" hidden></span>
+    </span>
+    <span class="kiben-banner-more">ページを見る <span aria-hidden="true">→</span></span>
+  </a>
 
   <!-- 自己紹介 -->
   <section id="about" class="section">
@@ -76,7 +82,7 @@
         </div>
         <div class="about-text">
           <p>
-            医療機関で臨床工学技士として勤務しながら、WordPressを用いたWeb制作を中心に活動しているフリーランスWebデザイナーです。
+            医療機関で臨床工学技士として勤務しながら、YouTuber・インスタグラマーとコラボするリール・ショート動画制作を中心に、Web制作にも対応しているフリーランスです。
           </p>
           <p>
             医療現場では、患者様やご家族の話を丁寧に聞き取り、専門的な内容をわかりやすい言葉に置き換えて伝えることを日常的に行っています。この対話の経験は、Web制作でお客様のご要望を整理し、本当に必要なものを一緒に見極めていく場面でそのまま活きています。
@@ -208,6 +214,10 @@
     <div class="container">
       <h2 class="section-title">SERVICE</h2>
       <p class="section-lead">それぞれ、どこまでお任せいただけるかを具体的に記載しています。ご予算やご事情にあわせて、一部だけのご依頼も承ります。</p>
+      <div class="service-today" id="serviceToday" hidden>
+        <p class="service-today-label">📣 今日のおすすめ <span id="serviceTodayWhen"></span></p>
+        <p class="service-today-text" id="serviceTodayText"></p>
+      </div>
       <div class="service-grid">
 
         <div class="service-card">
@@ -331,6 +341,41 @@
 
         <div class="work-card">
           <div class="work-img">
+            <img src="works/work-kouka.jpg" alt="架空の高校「姫辯学園琴丘高校」の校章（紫の桔梗と白鷺）">
+          </div>
+          <div class="work-info">
+            <span class="work-tag">自主制作 / 作詞・AI作曲</span>
+            <h3>架空の高校の校歌</h3>
+            <p class="work-meta">作詞 / AI作曲 / 校章デザイン</p>
+            <button class="work-toggle" type="button" aria-expanded="false" aria-controls="detail-kouka">詳細を見る</button>
+            <dl class="work-detail" id="detail-kouka" hidden>
+              <dt>完成した動画</dt>
+              <dd>
+                <video class="work-video" src="works/kouka.mp4" poster="works/kouka-poster.jpg" controls playsinline preload="none" aria-label="姫辯学園琴丘高校 校歌（約67秒）"></video>
+              </dd>
+              <dt>制作の目的</dt>
+              <dd>高校野球が好きなので、自主制作として架空の高校「姫辯学園琴丘高校」を設定し、校歌を作りました。甲子園で流れる校歌をイメージして、作詞と校章のデザイン、作曲AIでの音源づくりを行い、歌詞テロップ付きの縦型動画にまとめました。学校名・設定はすべて架空のもので、実在の学校とは関係ありません。</dd>
+              <dt>歌詞（1番）</dt>
+              <dd>書写の御山（みやま）に　陽は映えて<br>
+                桔梗輝く　白鷺（はくろ）の麓<br>
+                琴の音（ね）ひびく　丘の上<br>
+                尊女の遺志（みおやのみぶね）　受け継ぎて<br>
+                集える我ら　意気高し<br>
+                我ら我ら琴丘　われらが学園</dd>
+              <dt>担当範囲</dt>
+              <dd>学校の設定づくり / 作詞 / 作曲AI・画像生成AIへの指示文の作成 / 歌詞テロップ付き縦型動画の制作</dd>
+              <dt>課題と工夫した点</dt>
+              <dd>地元・姫路の書写山や白鷺城、母校の校訓の要素を歌詞に取り入れました。作曲AIが歌詞を勝手に変えたり崩したりしたため、歌詞をひらがなにして1行ずつ区切るなど、指示文の書き方を何度も改善しています。</dd>
+              <dt>使用ツール</dt>
+              <dd>Gemini（作曲・校章の画像生成） / Claude Code（動画の書き出し・サイト掲載）</dd>
+              <dt>野球部の試合シミュレーター</dt>
+              <dd>同じ設定で、野球部の試合をシミュレーションして新聞記事風の戦評を自動で書くページも作りました（JavaScript。Python 版は Discord ボットとして動かしています）。さらに毎朝6時、GitHub Actions が1試合ずつ大会を自動で進め、Discord への投稿とページの「朝刊」を更新しています（サーバー不要）。今後も、試合のダイジェスト動画の制作などで随時更新していきます。<br><a href="works/kiben/index.html#daily">今朝の試合結果を見る</a> / <a href="works/kiben/index.html">試合シミュレーターを開く</a></dd>
+            </dl>
+          </div>
+        </div>
+
+        <div class="work-card">
+          <div class="work-img">
             <img src="works/work-ninjacode.jpg" alt="プログラミングスクール NINJA CODE Web制作&デザインコースページ">
           </div>
           <div class="work-info">
@@ -388,6 +433,10 @@
             <p class="work-meta">リール動画 / AI動画生成 / CapCut</p>
             <button class="work-toggle" type="button" aria-expanded="false" aria-controls="detail-reel">詳細を見る</button>
             <dl class="work-detail" id="detail-reel" hidden>
+              <dt>完成した動画</dt>
+              <dd>
+                <video class="work-video" src="works/reel-hanshin.mp4" poster="works/reel-hanshin-poster.jpg" controls playsinline preload="none" aria-label="阪神グルメショー リール動画（約10秒）"></video>
+              </dd>
               <dt>制作の目的</dt>
               <dd>阪神グルメショーの企画で、クリエイターとのコラボとして、Instagramリールなどで見てもらうための縦型のショート動画を制作しました。</dd>
               <dt>担当範囲</dt>
@@ -604,6 +653,12 @@
     <p>&copy; 2026 asaken（浅野 剣市）. All rights reserved.</p>
   </footer>
 
+  <!-- BGM（押した人にだけ流れる） -->
+  <button class="bgm-toggle" id="bgmToggle" type="button" aria-pressed="false" aria-label="BGM（姫辯学園琴丘高校 校歌）を流す">
+    <span class="bgm-icon" aria-hidden="true">♪</span><span class="bgm-label">BGMを流す</span>
+  </button>
+  <audio id="bgmAudio" src="works/kiben/kouka.m4a" preload="none"></audio>
+
   <script>
     const toggle = document.getElementById('navToggle');
     const links  = document.getElementById('navLinks');
@@ -661,7 +716,70 @@
     buildDots();
     skillGrid.addEventListener('scroll', syncDots, { passive: true });
     window.addEventListener('resize', buildDots);
+
+    const bgmBtn = document.getElementById('bgmToggle');
+    const bgm = document.getElementById('bgmAudio');
+    const setBgmState = (playing) => {
+      bgmBtn.classList.toggle('playing', playing);
+      bgmBtn.setAttribute('aria-pressed', String(playing));
+      bgmBtn.querySelector('.bgm-label').textContent = playing ? '止める' : 'BGMを流す';
+    };
+    bgmBtn.addEventListener('click', () => {
+      if (bgm.paused) {
+        bgm.play().then(() => setBgmState(true)).catch(() => setBgmState(false));
+      } else {
+        bgm.pause();
+        setBgmState(false);
+      }
+    });
+    bgm.addEventListener('ended', () => { bgm.currentTime = 0; setBgmState(false); });
+    // 実績の動画を再生したらBGMは止める
+    document.querySelectorAll('.work-video').forEach(v => {
+      v.addEventListener('play', () => { if (!bgm.paused) { bgm.pause(); setBgmState(false); } });
+    });
   </script>
 
+<script>
+  // 姫辯の最新の朝刊の見出しをバナーに表示(works/kiben/data/season.json は毎朝自動で更新される)
+  fetch("works/kiben/data/season.json?t=" + Date.now(), { cache: "no-store" })
+    .then(r => r.json())
+    .then(d => {
+      const g = (d.games || [])[d.games.length - 1];
+      const el = document.getElementById("kibenToday");
+      if (!el) return;
+      el.textContent = g
+        ? `📰 ${g.date.slice(5).replace("-", "/")}の朝刊【${g.stage}】${g.headline}(${g.kibenRuns}-${g.oppRuns} ${g.opponent})`
+        : "📰 明日の朝、兵庫大会1回戦から新しい夏が始まります";
+      el.hidden = false;
+    })
+    .catch(() => {});
+</script>
+<script>
+  // 今日のおすすめ:毎日20時に X / Discord へ出している紹介文と同じものを表示する
+  // (scripts/asaken-daily.mjs と同じ選び方。文章は data/asaken-posts.json)
+  fetch("data/asaken-posts.json", { cache: "no-store" })
+    .then(r => r.json())
+    .then(({ posts }) => {
+      const shuffled = (n, seed) => {
+        const order = Array.from({ length: n }, (_, i) => i);
+        let s = seed * 2654435761 % 4294967296 || 1;
+        const rand = () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296;
+        for (let i = n - 1; i > 0; i--) {
+          const j = Math.floor(rand() * (i + 1));
+          [order[i], order[j]] = [order[j], order[i]];
+        }
+        return order;
+      };
+      const jst = Date.now() + 9 * 3600e3;
+      let day = Math.floor(jst / 86400e3);
+      if (new Date(jst).getUTCHours() < 20) day -= 1; // 毎日20時に切り替わる
+      const n = day;
+      const text = posts[shuffled(posts.length, Math.floor(n / posts.length) + 1)[n % posts.length]];
+      document.getElementById("serviceTodayText").textContent = text;
+      document.getElementById("serviceTodayWhen").textContent = "(毎日20時に更新)";
+      document.getElementById("serviceToday").hidden = false;
+    })
+    .catch(() => {});
+</script>
 </body>
 </html>

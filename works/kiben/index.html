@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>姫辯学園琴丘高校 野球部 試合シミュレーター</title>
+<meta name="description" content="自主制作の架空の高校「姫辯学園琴丘高校」の野球部。ボタンを押すと夏の大会の試合をシミュレーションし、新聞記事風の戦評を自動で作ります。">
+<meta name="theme-color" content="#5b2a86">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%235b2a86'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='36' font-weight='bold' fill='white'>K</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<p class="demo-bar">これはポートフォリオ用の<strong>自主制作</strong>です。「姫辯学園琴丘高校」と選手・監督は<strong>すべて架空</strong>で、実在の学校・人物とは関係ありません。対戦相手は学校名のみ使用しています。<a href="../../index.html#works">ポートフォリオへ戻る</a></p>
+
+<header class="hero">
+  <div class="hero-emblem" aria-hidden="true">
+    <svg viewBox="0 0 120 120" >
+      <circle cx="60" cy="60" r="56" fill="#fff" stroke="#5b2a86" stroke-width="5"/>
+      <g fill="#7b4bb0">
+        <ellipse cx="60" cy="34" rx="11" ry="20"/>
+        <ellipse cx="60" cy="34" rx="11" ry="20" transform="rotate(72 60 60)"/>
+        <ellipse cx="60" cy="34" rx="11" ry="20" transform="rotate(144 60 60)"/>
+        <ellipse cx="60" cy="34" rx="11" ry="20" transform="rotate(216 60 60)"/>
+        <ellipse cx="60" cy="34" rx="11" ry="20" transform="rotate(288 60 60)"/>
+      </g>
+      <circle cx="60" cy="60" r="15" fill="#fff"/>
+      <path d="M52 66c4-1 7-5 8-10 1-3 3-5 6-5-2 2-2 5-1 8 1 4-2 8-7 9z" fill="#c8102e"/>
+      <path d="M8 60h14M98 60h14" stroke="#5b2a86" stroke-width="5"/>
+    </svg>
+  </div>
+  <div class="hero-content">
+    <p class="hero-en">KIBEN GAKUEN KOTOOKA HIGH SCHOOL</p>
+    <h1>姫辯学園<br class="sp">琴丘高校</h1>
+    <p class="hero-sub">野球部 ・ 兵庫・姫路 書写の御山のふもと</p>
+    <p class="hero-catch">めざせ、甲子園初優勝。</p>
+    <p class="hero-lead">毎朝6時、夏の大会が1試合ずつ自動で進みます。<br class="pc">ボタンひとつで試合をシミュレーションして、新聞記事風の戦評も書きます。</p>
+    <div class="hero-buttons">
+      <a href="#daily" class="btn-hero">今日の朝刊を読む</a>
+      <a href="#kouka" class="btn-hero btn-hero-sub">校歌を聴く</a>
+      <a href="https://x.com/kibenbb" class="btn-hero btn-hero-sub" target="_blank" rel="noopener">Xでフォロー</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="paper daily" id="daily" aria-labelledby="daily-title">
+    <p class="paper-name"><span id="daily-title">姫辯スポーツ 朝刊</span><span class="daily-badge">毎朝6時 自動更新</span></p>
+    <p class="daily-lead">毎朝6時に1試合ずつ夏の大会が自動で進みます。結果はこの欄と、Discordの「#姫辯スポーツ」チャンネル、Xの<a href="https://x.com/kibenbb" target="_blank" rel="noopener">@kibenbb</a>に届きます。兵庫大会1回戦から甲子園出場、そして全国制覇までの物語が毎朝1試合ずつ進み、優勝したら翌年の夏が始まります。試合のダイジェスト動画なども随時追加していきます。</p>
+    <div class="daily-stats" id="dailyStats"></div>
+    <ol class="daily-road" id="dailyRoad" aria-label="今大会の勝ち上がり"></ol>
+    <div id="dailyArticle" hidden>
+      <p class="daily-date" id="dailyDate"></p>
+      <h2 class="paper-headline" id="dailyHeadline"></h2>
+      <p class="paper-stage" id="dailyStage"></p>
+      <div class="scoreboard-wrap"><table class="scoreboard" id="dailyScoreboard"></table></div>
+      <div class="paper-body" id="dailyBody"></div>
+      <ul class="paper-comments" id="dailyComments"></ul>
+    </div>
+    <p class="daily-empty" id="dailyEmpty" hidden>第百八回大会の兵庫大会1回戦は、明日の朝に行われます。</p>
+    <details class="daily-history" id="dailyHistoryWrap" hidden>
+      <summary>これまでの試合</summary>
+      <ol class="t-list" id="dailyHistory"></ol>
+    </details>
+  </section>
+  <section class="panel" aria-labelledby="play-title">
+    <h2 id="play-title">試合をする</h2>
+    <div class="controls">
+      <label class="field">相手校
+        <select id="opponent"></select>
+      </label>
+      <label class="check"><input type="checkbox" id="mustWin"> 姫辯が勝つ試合にする(シナリオ用)</label>
+      <div class="buttons">
+        <button class="btn btn-main" id="playBtn" type="button">プレイボール</button>
+        <button class="btn btn-sub" id="tournamentBtn" type="button">夏の大会を通しでやる</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="paper" id="result" aria-live="polite" hidden>
+    <p class="paper-name">姫辯スポーツ</p>
+    <div id="tournament"></div>
+    <h2 class="paper-headline" id="headline"></h2>
+    <p class="paper-stage" id="stage"></p>
+    <div class="scoreboard-wrap"><table class="scoreboard" id="scoreboard"></table></div>
+    <div class="paper-body" id="body"></div>
+    <ul class="paper-comments" id="comments"></ul>
+    <div class="win-song" id="winSong" hidden>
+      <p id="winSongText">甲子園に姫辯の校歌が流れる——</p>
+      <button class="song-btn" type="button" data-song aria-pressed="false">
+        <span class="song-icon" aria-hidden="true"></span>
+        <span class="song-label">校歌を流す</span>
+        <span class="song-time" aria-hidden="true">1:07</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="team-title">
+    <h2 id="team-title">スターティングメンバー</h2>
+    <p class="note">監督:高嶋 等 / 主将:橘 漁介</p>
+    <table class="roster">
+      <thead><tr><th>打順</th><th>守備</th><th>選手</th><th>背番号</th></tr></thead>
+      <tbody id="lineup"></tbody>
+    </table>
+    <h3>ベンチ入り</h3>
+    <ul class="bench" id="bench"></ul>
+  </section>
+
+  <section class="panel kouka" id="kouka" aria-labelledby="kouka-title">
+    <h2 id="kouka-title">校歌(1番)</h2>
+    <button class="song-btn" type="button" data-song aria-pressed="false">
+      <span class="song-icon" aria-hidden="true"></span>
+      <span class="song-label">校歌を流す</span>
+      <span class="song-time" aria-hidden="true">1:07</span>
+    </button>
+    <div class="song-bar" aria-hidden="true"><span id="songProgress"></span></div>
+    <p class="lyrics">書写の御山(みやま)に 陽は映えて<br>
+      桔梗輝く 白鷺(はくろ)の麓<br>
+      琴の音(ね)ひびく 丘の上<br>
+      尊女の遺志(みおやのみぶね) 受け継ぎて<br>
+      集える我ら 意気高し<br>
+      我ら我ら琴丘 われらが学園</p>
+    <audio id="song" src="kouka.m4a" preload="none" playsinline></audio>
+  </section>
+
+  <section class="panel about" aria-labelledby="about-title">
+    <h2 id="about-title">このページについて</h2>
+    <p>試合は1打席ずつ、打者の「ミート・パワー・走力」と投手の「球威・制球・スタミナ」の数値から確率で結果を決めて進めています。9回で同点なら10回からタイブレーク、後攻がリードした時点でサヨナラになります。記事は試合の結果と名場面から、見出し・本文・監督コメントを組み立てています。</p>
+    <p>同じ仕組みを Python で作った Discord ボット版もあり、チャットで「!試合 大阪桐蔭」と送ると記事が返ってきます。</p>
+    <p>ページ上部の「朝刊」は、GitHub Actions が毎朝6時に Node.js でこのページと同じシミュレーターを動かし、結果を JSON に保存して Discord の Webhook に投稿する仕組みで、サーバーを用意せずに自動で更新しています。</p>
+    <p>今後も、熱闘甲子園風のダイジェスト動画の制作などで、このページは随時更新していきます。</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <p class="footer-x"><a href="https://x.com/kibenbb" target="_blank" rel="noopener">X(旧Twitter)@kibenbb</a> で毎朝の試合結果を発信中</p>
+  <a href="../../index.html#works">← ポートフォリオへ戻る</a>
+</footer>
+
+<script src="sim.js"></script>
+<script>
+(function () {
+  "use strict";
+  const K = window.Kiben;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  // 相手校の選択肢
+  K.TOURNAMENT.forEach(name => {
+    const o = document.createElement("option");
+    o.value = name;
+    o.textContent = `${name}(${K.OPPONENTS[name][2]})`;
+    $("opponent").appendChild(o);
+  });
+
+  // スタメンとベンチ
+  $("lineup").innerHTML = K.LINEUP.map((p, i) =>
+    `<tr><td>${i + 1}</td><td>${p[1]}</td><td>${esc(p[0])}${p[0] === K.CAPTAIN ? '<span class="cap">主将</span>' : ""}</td><td>${p[2]}</td></tr>`).join("");
+  $("bench").innerHTML = K.BENCH.map(b => `<li><b>${b[0]}</b> ${esc(b[1])}(${b[2]})</li>`).join("");
+
+  function scoreboard(g) {
+    const first = g.kibenFirst ? ["kiben", K.TEAM] : ["opp", g.opponent];
+    const second = g.kibenFirst ? ["opp", g.opponent] : ["kiben", K.TEAM];
+    const n = g.innings;
+    let html = "<thead><tr><th></th>";
+    for (let i = 1; i <= n; i++) html += `<th>${i}</th>`;
+    html += "<th>計</th><th>安</th></tr></thead><tbody>";
+    [first, second].forEach(([key, label]) => {
+      const total = key === "kiben" ? g.kibenRuns : g.oppRuns;
+      html += `<tr class="${key === "kiben" ? "is-kiben" : ""}"><th>${esc(K.SHORT_NAMES[label] || label)}</th>`;
+      for (let i = 0; i < n; i++) html += `<td>${g.line[key][i] !== undefined ? esc(g.line[key][i]) : ""}</td>`;
+      html += `<td class="total">${total}</td><td>${g.hits[key]}</td></tr>`;
+    });
+    return html + "</tbody>";
+  }
+
+  function showGame(g) {
+    const a = K.article(g);
+    $("headline").textContent = a.headline;
+    $("stage").textContent = `【${g.stage}】${g.stadium}`;
+    $("scoreboard").innerHTML = scoreboard(g);
+    $("body").innerHTML = a.paras.map(p => `<p>${esc(p)}</p>`).join("");
+    $("comments").innerHTML = a.comments.map(c => `<li>${esc(c)}</li>`).join("");
+    $("result").hidden = false;
+    $("result").classList.toggle("is-win", g.won);
+    $("winSong").hidden = !g.won;
+    $("winSongText").textContent = `${g.stadium.replace("阪神甲子園球場", "甲子園")}に姫辯の校歌が流れる——`;
+    $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  $("playBtn").addEventListener("click", () => {
+    $("tournament").innerHTML = "";
+    showGame(K.playGame($("opponent").value, $("mustWin").checked));
+  });
+
+  $("tournamentBtn").addEventListener("click", () => {
+    const games = K.playTournament($("mustWin").checked);
+    const rows = games.map(g => {
+      const extra = (g.innings >= 10 ? `延長${g.innings}回` : "") + (g.walkoff ? " サヨナラ" : "");
+      return `<li class="${g.won ? "win" : "lose"}"><span class="mark">${g.won ? "○" : "●"}</span>${esc(g.stage)} <b>${g.kibenRuns}-${g.oppRuns}</b> ${esc(g.opponent)}${extra ? `<small>(${extra.trim()})</small>` : ""}</li>`;
+    }).join("");
+    const last = games[games.length - 1];
+    const champ = last.won && games.length === K.TOURNAMENT.length;
+    $("tournament").innerHTML = `<h3 class="t-title">姫辯学園 夏の戦い</h3><ol class="t-list">${rows}</ol>` +
+      (champ ? '<p class="champ">🏆 姫辯学園琴丘、甲子園初優勝! 甲子園に校歌が響く——「我ら我ら琴丘 われらが学園」</p>'
+             : `<p class="t-end">夏は${esc(last.stage)}で幕を閉じた。</p>`) +
+      '<p class="t-note">▼ 最後の試合の記事</p>';
+    showGame(last);
+  });
+
+  // ---- 毎朝の自動試合(data/season.json) ----
+  (async function daily() {
+    let data;
+    try {
+      const res = await fetch(`data/season.json?t=${Date.now()}`, { cache: "no-store" });
+      data = await res.json();
+    } catch (e) {
+      $("dailyEmpty").textContent = "朝刊を読み込めませんでした。時間をおいて開き直してください。";
+      $("dailyEmpty").hidden = false;
+      return;
+    }
+    const games = data.games || [];
+    if (!games.length) { $("dailyEmpty").hidden = false; return; }
+
+    const last = games[games.length - 1];
+    const wins = games.filter(g => g.won).length;
+    $("dailyStats").innerHTML =
+      `<span>第<b>${K.num(107 + data.challenge)}</b>回大会</span>` +
+      `<span>通算 <b>${wins}</b>勝<b>${games.length - wins}</b>敗</span>` +
+      `<span>優勝 <b>${data.titles || 0}</b>回</span>`;
+
+    // 今の挑戦の勝ち上がり
+    const cur = games.filter(g => g.challenge === last.challenge);
+    $("dailyRoad").innerHTML = K.TOURNAMENT.map((opp, i) => {
+      const g = cur.find(x => x.round === i);
+      const cls = g ? (g.won ? "win" : "lose") : (i === (last.won ? last.round + 1 : -1) ? "next" : "");
+      const mark = g ? (g.won ? "○" : "●") : (cls === "next" ? "次" : "");
+      const stage = K.OPPONENTS[opp][2].replace("兵庫大会 ", "兵庫").replace("甲子園 ", "甲子園");
+      return `<li class="${cls}"><span class="road-mark">${mark}</span><span class="road-stage">${esc(stage)}</span><span class="road-opp">${esc(K.SHORT_NAMES[opp] || opp)}</span></li>`;
+    }).join("");
+
+    // 最新の記事
+    $("dailyDate").textContent = `${last.date.replace(/-/g, "/")} 朝刊 ・ 第${K.num(107 + last.challenge)}回大会`;
+    $("dailyHeadline").textContent = last.headline;
+    $("dailyStage").textContent = `【${last.stage}】${last.stadium}`;
+    $("dailyScoreboard").innerHTML = scoreboard(last);
+    $("dailyBody").innerHTML = last.paras.map(p => `<p>${esc(p)}</p>`).join("") +
+      (last.champion ? '<p class="champ">🏆 姫辯学園琴丘、甲子園初優勝! 甲子園に校歌が響く——</p>' : "");
+    $("dailyComments").innerHTML = last.comments.map(c => `<li>${esc(c)}</li>`).join("");
+    $("daily").classList.toggle("is-win", last.won);
+    $("dailyArticle").hidden = false;
+
+    // これまでの試合(新しい順)
+    $("dailyHistory").innerHTML = games.slice().reverse().map(g => {
+      const extra = (g.innings >= 10 ? `延長${g.innings}回` : "") + (g.walkoff ? " サヨナラ" : "");
+      return `<li class="${g.won ? "win" : "lose"}"><span class="mark">${g.won ? "○" : "●"}</span>${esc(g.date.slice(5).replace("-", "/"))} ${esc(g.stage)} <b>${g.kibenRuns}-${g.oppRuns}</b> ${esc(g.opponent)}${extra ? `<small>(${extra.trim()})</small>` : ""}${g.champion ? " 🏆" : ""}</li>`;
+    }).join("");
+    $("dailyHistoryWrap").hidden = false;
+  })();
+
+  // ---- 校歌の再生(どのボタンからでも同じ音源を流す/止める) ----
+  const song = $("song");
+  const songBtns = document.querySelectorAll("[data-song]");
+  const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
+  function syncButtons() {
+    const playing = !song.paused && !song.ended;
+    songBtns.forEach(b => {
+      b.setAttribute("aria-pressed", String(playing));
+      b.classList.toggle("is-playing", playing);
+      b.querySelector(".song-label").textContent = playing ? "校歌を止める" : "校歌を流す";
+    });
+  }
+
+  songBtns.forEach(b => b.addEventListener("click", () => {
+    if (song.paused || song.ended) {
+      if (song.ended) song.currentTime = 0;
+      const p = song.play();
+      if (p && p.catch) p.catch(() => syncButtons());
+    } else {
+      song.pause();
+    }
+  }));
+
+  song.addEventListener("play", syncButtons);
+  song.addEventListener("pause", syncButtons);
+  song.addEventListener("ended", () => { song.currentTime = 0; syncButtons(); });
+  song.addEventListener("timeupdate", () => {
+    const d = song.duration || 67;
+    $("songProgress").style.width = `${(song.currentTime / d) * 100}%`;
+    const left = fmt(Math.max(0, d - song.currentTime));
+    songBtns.forEach(b => { b.querySelector(".song-time").textContent = song.paused ? fmt(d) : left; });
+  });
+})();
+</script>
+</body>
+</html>
