@@ -20,6 +20,7 @@ Web 制作の営業用ポートフォリオサイト。素の HTML / CSS / JavaS
 | `works/kiben/` | 姫辯学園の試合シミュレーター。`data/season.json` は毎朝6時ごろ、Claude の定期タスクが起動する GitHub Actions（`.github/workflows/kiben-daily.yml` → `scripts/kiben-daily.mjs`）が自動更新するので手で編集しない。物語は兵庫大会1回戦→甲子園優勝の13試合で姫辯は必ず勝ち、優勝の翌日から翌年（第N回大会）へ。試合は1日1回まで。トップのバナーにも最新の見出しが出る。Discord 投稿先は Secret `DISCORD_WEBHOOK_URL`。X へは無料で出すため、Discord に「Xに投稿する」リンク（文章入りの投稿画面を開く intent リンク）を送り、本人がタップして投稿する。X API での完全自動投稿は有料（投稿ごとに課金）なので使っていない（コードはあり、Secret `X_API_KEY` / `X_API_SECRET` / `X_ACCESS_TOKEN` / `X_ACCESS_TOKEN_SECRET` を登録したときだけ動く） |
 | `photo.jpg` | プロフィール写真（`photo/` は元データの保管用・`.gitignore` で非公開） |
 | `linkinbio.html` / `linkinbio.css` | Instagram プロフィール用のリンク集ページ |
+| `uword/` | U matching の自己紹介欄に iframe で入れる紹介ページ（Instagramへの導線）。動画は iframe の中のこのページで Instagram 公式の埋め込みを使って再生する。iframe でページを丸ごと囲うだけでは動画は再生されない。外部スクリプトはこのページの `embed.js` だけ例外 |
 | `local-assets/` | Instagram 用素材・書き出し用ページ・作業用パッチなどのローカル保管用（`.gitignore` で非公開、サイト本体からは参照されない） |
 
 ## 決めごと
